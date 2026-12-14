@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%231e3227%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Impact,Arial%22 font-size=%2230%22 fill=%22%23a9d8b4%22 text-anchor=%22middle%22%3EAM%3C/text%3E%3C/svg%3E">
 <title>Ahmed Mohamed — Video Editor</title>
-<meta name="claude:search" content="A professional portfolio site for a video editor and motion designer. Warm white page with soft sage green accents and a deep forest band, huge name, scrolling mint marquee, soft green duotone project covers in Behance order, a full-screen player, experience and contact. Scroll-driven motion.">
 <meta name="description" content="Ahmed Mohamed, video editor and motion graphics designer based in Cairo.">
 <meta property="og:title" content="Ahmed Mohamed — Video Editor & Motion Designer">
 <meta property="og:image" content="https://ahmmed2710.github.io/assets/covers/ai-cinematic.jpg">
@@ -239,10 +238,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;fon
 {
 /* same order as Behance */
 // full videos live in the artifact asset store (1 GB); ids in أدوات/video-assets.json
-const VA = {"ai-cinematic":"d1330a32418e6ec55873c35007850ed7","ai-edit":"ba90bb2f068484298c4d18a7c795e2d7","car-ppf":"e1143a84eb02729f3acb8e1d59d23689","cureline-reel-2":"4a3714f41074cc68c646ad0fb17dfedd","cureline-smile":"25e6492b2a4eeae44381635dd15cad19","dubai-creek-harbour":"e2e868bcc1ca4965382d108910ed0ca0","editor-skills":"9668b2afa59fbeedb53c809b79328988","golden-square":"79452ca12badc46896c71c70fec298d5","husseini-1":"a4851fdbde6eb2653b74c5ab6cdc0592","husseini-2":"e0c82aafa30698a982ab3ab422052e49","husseini-3":"a6676905e917ed6a832a4f7e2ed76292","husseini-4":"5a860b3f872b7f6da14170319c5020a8","husseini-5":"2d49bcbd6a82dcd79be8b5b396636d3a","invest-explainer":"6cbc6ebf39f7e6576ddb028b71c7567b","marn-showroom":"b4dd13142738e2bfb64b4f1aacedfaab","right-editor":"6a70a4d54ef91f9979a6d51be2ed6f7a","royal-city":"d6b536ede2b35552edac91f16eaace12","shot-makers":"8eda246f62f54d4fc9c90a9e2db53bee","street-insight":"39bc78a1796db9480bb5bc612c600c0e","zain-5g":"69443f33248f748dd852513e2be8762a","skin-focus-1":"f8438917aa67d66d367f7ea5dbf986fa","skin-beauty":"54a2ff2b91958c035b7352e620209a2f","skin-focus-2":"7ff6b643d782e3fe7343b04ac2f7cde1","surgery-story":"4661d7905cd635a9f41048480319e646","cars-montage-1":"082d93fcfd94fe362ad08a0146f1ac60","cars-montage-2":"214ce629c4ec9071b23cd0e053699ffc","cars-montage-3":"ba6efc1abd3e9ccd8ef1fe8b80cc24ec","provision-promo-1":"b8f558a65b4514ae302a159cab1c6010","provision-promo-2":"3647ca59e762e08e7908b7c83f342396","provision-promo-3":"1241c501dbddb8f2dfcf45a72f47d725","provision-onset-1":"8bc98bd04689a25912d07c132003240e","provision-onset-2":"b20878ba293d96d26c02f39f93bd04a1","newborn":"a1fe6a5c8cb022cdb49c1ea6792eace6","edited-by-me":"54522abc2665a64c76d5cc68b9679a9a","motion-study":"73478c9e27861de825583f9760867e19"};
-// on the real website the videos load from assets/video; the /_blob store only exists inside the Claude preview
-const IN_CLAUDE = /claude/i.test(location.hostname);
-const vsrc = id => (IN_CLAUDE && VA[id]) ? "/_blob/"+VA[id] : `assets/video/${id}.mp4`;
+const vsrc = id => `assets/video/${id}.mp4`;
 const projects = [
   { t:"Real Estate Reels", c:"Real Estate Reels", d:"Property tours · pitches · launches · Dubai & Egypt · 3 reels", f:"realestate", o:"v", cv:"g-realestate", vp:"vcovers", v:["dubai-creek-harbour","golden-square","royal-city"] },
   { t:"Dental & Clinic Reels", c:"Clinic Reels", d:"Treatments · smile makeovers · skin care · Saudi Arabia · 6 reels", f:"medical", o:"v", cv:"g-clinic", v:["cureline-smile","cureline-reel-2","skin-focus-1","skin-focus-2","skin-beauty","surgery-story"] },

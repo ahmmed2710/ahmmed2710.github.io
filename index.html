@@ -52,13 +52,17 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .hero .role{font-weight:600;font-size:clamp(15px,1.4vw,18px);color:var(--g);display:flex;align-items:center;gap:10px}
 .hero .role::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(63,125,85,.5);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 12px rgba(63,125,85,0)}100%{box-shadow:0 0 0 0 rgba(63,125,85,0)}}
-.big{display:block;font-size:clamp(72px,15vw,228px);margin-top:12px;will-change:transform}
+.big{display:block;font-size:clamp(72px,15vw,200px);margin-top:12px;will-change:transform}
 .big .ln{display:block;overflow:hidden;padding-bottom:.02em}
 .big .ln>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
 .big .ln:nth-child(2)>span{animation-delay:.12s;color:var(--g)}
 @keyframes up{to{transform:none}}
 .fadein{opacity:0;animation:fin .9s .5s forwards}
 @keyframes fin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px clamp(24px,4vw,64px)}
+.top>:first-child{flex:none}
+.me{position:relative;z-index:1;flex:1 1 0;max-width:400px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--tint)}
+.me img{display:block;width:100%;height:100%;object-fit:cover}
 .under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-top:clamp(22px,3vw,36px)}
 .under p{font-size:clamp(18px,1.8vw,22px);color:var(--mu);max-width:36ch}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
@@ -149,6 +153,8 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;fon
 @media (max-width:640px){
   .nav ul{display:none}
   .big{font-size:22vw}
+  .top{display:block}
+  .me{width:100%;max-width:340px;aspect-ratio:1;margin-top:20px}
   .grid{gap:10px}
   .grid{grid-template-columns:1fr}
   .card h3{font-size:22px}
@@ -167,8 +173,11 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;fon
 </div></nav>
 
 <header class="hero" id="top"><div class="w">
+  <div class="top"><div>
   <p class="role">Video Editor &amp; Motion Graphics Designer</p>
   <h1 class="D big" id="big"><span class="ln"><span>Ahmed</span></span><span class="ln"><span>Mohamed</span></span></h1>
+  </div>
+  <div class="me fadein"><img src="assets/ahmed-mohamed.jpg" width="1100" height="1100" alt="Ahmed Mohamed" fetchpriority="high"></div></div>
   <div class="under fadein">
     <p>Reels and brand films for clinics, real estate and brands in Saudi Arabia, Kuwait and Egypt.</p>
     <div class="cta">

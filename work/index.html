@@ -248,8 +248,8 @@ const projects = [
   { t:"Dental & Clinic Reels", c:"Clinic Reels", d:"Treatments · smile makeovers · skin care · Saudi Arabia · 6 reels", f:"medical", o:"v", cv:"g-clinic", v:["cureline-smile","cureline-reel-2","skin-focus-1","skin-focus-2","skin-beauty","surgery-story"] },
   { t:"Food & Beverage Reels", c:"Food & Beverage", d:"Menus · delivery · customer stories · Egypt · 5 reels", f:"food", o:"v", cv:"g-food", vp:"vcovers", v:["husseini-1","husseini-2","husseini-3","husseini-4","husseini-5"] },
   { t:"Automotive Reels", c:"Automotive Reels", d:"Showrooms · paint protection · Kuwait & Egypt · 5 reels", f:"auto", o:"v", cv:"g-auto", vp:"vcovers", v:["marn-showroom","car-ppf","cars-montage-1","cars-montage-2","cars-montage-3"] },
-  { t:"Brand & Creator Videos", c:"Brand & Creator", d:"Promos · explainers · street stories · personal brand · 14 videos", f:"brand", o:"v", cv:"g-corporate", vp:"vcovers", v:["right-editor","editor-skills","ai-edit","shot-makers","street-insight","invest-explainer","provision-promo-1","provision-promo-2","provision-promo-3","provision-onset-1","provision-onset-2","newborn","edited-by-me","cinderella-film"] },
-  { t:"Motion & AI Films", c:"Motion & AI Films", d:"Launch film · 2D motion explainer · AI cinematic film · motion study · 4 films", f:"motion", o:"h", cv:"g-motion", v:["zain-5g","ai-cinematic","motion-study","research-center-film"] }
+  { t:"Brand & Creator Videos", c:"Brand & Creator", d:"Promos · explainers · street stories · personal brand · 14 videos", f:"brand", o:"v", cv:"g-corporate", vp:"vcovers", v:["cinderella-film","right-editor","editor-skills","ai-edit","shot-makers","street-insight","invest-explainer","provision-promo-1","provision-promo-2","provision-promo-3","provision-onset-1","provision-onset-2","newborn","edited-by-me"], pv:"right-editor" },
+  { t:"Motion & AI Films", c:"Motion & AI Films", d:"Launch film · 2D motion explainer · AI cinematic film · 3 films", f:"motion", o:"h", cv:"g-motion", v:["research-center-film","zain-5g","ai-cinematic"], pv:"zain-5g" }
 ];
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const canHover = matchMedia("(hover:hover)").matches;
@@ -258,7 +258,7 @@ const pl = '<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d
 function startPv(b){
   let pv=b.querySelector(".pv");
   if(!pv){ pv=document.createElement("video"); pv.className="pv"; pv.muted=true; pv.loop=true; pv.playsInline=true;
-    pv.src=`../assets/preview/${projects[b.dataset.i].v[0]}.mp4`; b.querySelector(".m").appendChild(pv); }
+    pv.src=`../assets/preview/${projects[b.dataset.i].pv||projects[b.dataset.i].v[0]}.mp4`; b.querySelector(".m").appendChild(pv); }
   pv.play().then(()=>b.classList.add("on")).catch(()=>{});
 }
 function stopPv(b){ const pv=b.querySelector(".pv"); if(pv){ pv.pause(); b.classList.remove("on"); } }

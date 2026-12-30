@@ -21,6 +21,8 @@ COLOUR and TYPE: warm white page, ink green type, one sage green accent, deep fo
 LAYOUT: name, work grid in Behance order, navy about/experience band, contact.
 */
 :root{--bg:#f3f5f0;--bg2:#1e3227;--card:#ffffff;--ink:#16231c;--g:#3f7d55;--g2:#2f6343;--mint:#a9d8b4;--tint:#dcebdd;--mu:#65746a;--ln:#dfe5dc;--d:"Anton","Cairo",Impact,"Arial Narrow",sans-serif;--f:"Inter",Arial,sans-serif;color-scheme:light}
+html{overflow-x:clip}
+html{overflow-x:clip}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -143,7 +145,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;fon
 .player.v{height:calc(100dvh - 120px);aspect-ratio:9/16;max-width:94vw}
 .player.h{width:min(1120px,94vw);aspect-ratio:16/9;max-height:calc(100dvh - 120px)}
 .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.count{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:999px;pointer-events:none}
+.count{position:absolute;right:10px;top:10px;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:999px;pointer-events:none}
 .close{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;background:var(--g);display:grid;place-items:center;z-index:201}
 .close svg{width:18px;height:18px;stroke:#041006}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--g);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:300;pointer-events:none}
@@ -257,7 +259,7 @@ const projects = [
   { t:"Dental & Clinic Reels", c:"Clinic Reels", d:"Treatments · smile makeovers · skin care · Saudi Arabia · 5 reels", f:"medical", o:"v", cv:"g-clinic", vp:"vcovers", v:["dr-bashayer","cureline-smile","cureline-reel-2","skin-beauty","surgery-story"] },
   { t:"Automotive Reels", c:"Automotive Reels", d:"Showrooms · paint protection · Kuwait & Egypt · 5 reels", f:"auto", o:"v", cv:"g-auto", vp:"vcovers", v:["marn-showroom","car-ppf","cars-montage-1","cars-montage-2","cars-montage-3"] },
   { t:"Brand, Food & Creator Reels", c:"Brand, Food & Creator", d:"Personal brand · food · on set · 6 reels", f:"brand", o:"v", cv:"g-brand", vp:"vcovers", v:["right-editor","ai-edit","editor-skills","husseini-1","husseini-4","provision-onset-1"] },
-  { t:"Horizontal Films", c:"Brand Films", d:"Factory · launch · 2D motion · events · 5 films", f:"films", o:"h", cv:"g-films", pv:"cinderella-film", v:["cinderella-film","research-center-film","zain-5g","provision-promo-1","newborn"] },
+  { t:"Brand Films", c:"Brand Films", d:"Factory · launch · 2D motion · events · 5 films", f:"films", o:"h", cv:"g-films", pv:"cinderella-film", v:["cinderella-film","research-center-film","zain-5g","provision-promo-1","newborn"] },
   { t:"AI Films", c:"AI Films", d:"A cinematic story built with AI · 1 film", f:"ai", o:"h", cv:"g-ai", v:["ai-cinematic"] }
 ];
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -271,11 +273,11 @@ function startPv(b){
   pv.play().then(()=>b.classList.add("on")).catch(()=>{});
 }
 function stopPv(b){ const pv=b.querySelector(".pv"); if(pv){ pv.pause(); b.classList.remove("on"); } }
-const io = canHover||reduce ? null : new IntersectionObserver(es=>es.forEach(e=>e.intersectionRatio>.7?startPv(e.target):stopPv(e.target)),{threshold:[0,.7]});
+const io = null; // touch devices keep the branded cover
 projects.forEach((p,i)=>{
   const b=document.createElement("button");
   b.className="card rv "+p.o; b.style.transitionDelay=(i%3)*90+"ms"; b.type="button"; b.dataset.f=p.f; b.dataset.i=i; b.setAttribute("aria-label","Play "+p.t);
-  b.innerHTML=`<span class="m"><img loading="lazy" src="assets/covers/${p.cv||p.v[0]}.jpg?v=4" alt=""></span>${pl}<span class="bar"><span><h3${/[\u0600-\u06FF]/.test(p.c)?' class="ar" dir="rtl"':""}>${p.c}</h3><p>${p.d}</p></span><b>${String(i+1).padStart(2,"0")}</b></span>`;
+  b.innerHTML=`<span class="m"><img loading="lazy" src="assets/covers/${p.cv||p.v[0]}.jpg?v=5" alt=""></span>${pl}<span class="bar"><span><h3${/[\u0600-\u06FF]/.test(p.c)?' class="ar" dir="rtl"':""}>${p.c}</h3><p>${p.d}</p></span><b>${String(i+1).padStart(2,"0")}</b></span>`;
   b.addEventListener("click",()=>openModal(p,b));
   if(canHover&&!reduce){ b.addEventListener("mouseenter",()=>startPv(b)); b.addEventListener("mouseleave",()=>stopPv(b)); }
   if(io) io.observe(b);
@@ -307,7 +309,7 @@ let last=null, modal=null;
 function openModal(p,from){
   last=from; modal=document.createElement("div");
   modal.className="modal"; modal.setAttribute("role","dialog"); modal.setAttribute("aria-modal","true"); modal.setAttribute("aria-label",p.t);
-  const players=p.v.map((id,k)=>`<div class="player ${p.o}"><video src="${vsrc(id)}" poster="assets/${p.o==="h"?"hcovers":p.vp||"posters"}/${id}.jpg?v=4" controls playsinline preload="metadata"></video>${p.v.length>1?`<span class="count">${k+1} / ${p.v.length}</span>`:""}</div>`).join("");
+  const players=p.v.map((id,k)=>`<div class="player ${p.o}"><video src="${vsrc(id)}" poster="assets/${p.o==="h"?"hcovers":p.vp||"posters"}/${id}.jpg?v=5" controls playsinline preload="metadata"></video>${p.v.length>1?`<span class="count">${k+1} / ${p.v.length}</span>`:""}</div>`).join("");
   modal.innerHTML=`<button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     <div class="mbox"><div class="mmeta"><h3>${p.t}</h3><p>${p.d}</p></div><div class="players">${players}</div></div>`;
   const vids=[...modal.querySelectorAll("video")];

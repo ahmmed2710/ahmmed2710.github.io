@@ -204,9 +204,8 @@ footer .soc{display:flex;gap:10px;align-items:center}
         <button class="chip" aria-pressed="true" data-f="all">All</button>
         <button class="chip" aria-pressed="false" data-f="realestate">Real estate</button>
         <button class="chip" aria-pressed="false" data-f="medical">Clinics</button>
-        <button class="chip" aria-pressed="false" data-f="food">Food &amp; Beverage</button>
         <button class="chip" aria-pressed="false" data-f="auto">Automotive</button>
-        <button class="chip" aria-pressed="false" data-f="brand">Brand &amp; Creator</button>
+        <button class="chip" aria-pressed="false" data-f="brand">Brand, Food &amp; Creator</button>
         <button class="chip" aria-pressed="false" data-f="motion">Motion &amp; AI</button>
       </div>
     </div>
@@ -244,11 +243,10 @@ footer .soc{display:flex;gap:10px;align-items:center}
 const vsrc = id => `../assets/video/${id}.mp4`;
 const wide = new Set(["cinderella-film","provision-promo-1","newborn"]);
 const projects = [
-  { t:"Real Estate Reels", c:"Real Estate Reels", d:"Property tours · pitches · launches · Dubai & Egypt · 2 reels", f:"realestate", o:"v", cv:"g-realestate", vp:"vcovers", v:["dubai-creek-harbour","golden-square"] },
+  { t:"Real Estate Reels", c:"Real Estate Reels", d:"Property tours · pitches · launches · Dubai & Egypt · 3 reels", f:"realestate", o:"v", cv:"g-realestate", vp:"vcovers", v:["dubai-creek-harbour","zhour-model","golden-square"] },
   { t:"Dental & Clinic Reels", c:"Clinic Reels", d:"Treatments · smile makeovers · skin care · Saudi Arabia · 4 reels", f:"medical", o:"v", cv:"g-clinic", v:["cureline-smile","cureline-reel-2","skin-beauty","surgery-story"] },
-  { t:"Food & Beverage Reels", c:"Food & Beverage", d:"Menus · delivery · Egypt · 2 reels", f:"food", o:"v", cv:"g-food", vp:"vcovers", v:["husseini-1","husseini-4"] },
   { t:"Automotive Reels", c:"Automotive Reels", d:"Showrooms · paint protection · Kuwait & Egypt · 5 reels", f:"auto", o:"v", cv:"g-auto", vp:"vcovers", v:["marn-showroom","car-ppf","cars-montage-1","cars-montage-2","cars-montage-3"] },
-  { t:"Brand & Creator Videos", c:"Brand & Creator", d:"Promos · events · personal brand · 7 videos", f:"brand", o:"v", cv:"g-corporate", vp:"vcovers", v:["cinderella-film","right-editor","editor-skills","ai-edit","provision-promo-1","provision-onset-1","newborn"], pv:"right-editor" },
+  { t:"Brand, Food & Creator Videos", c:"Brand, Food & Creator", d:"Promos · events · food · personal brand · 9 videos", f:"brand", o:"v", cv:"g-corporate", vp:"vcovers", v:["cinderella-film","provision-promo-1","newborn","right-editor","ai-edit","editor-skills","husseini-1","husseini-4","provision-onset-1"], pv:"right-editor" },
   { t:"Motion & AI Films", c:"Motion & AI Films", d:"Launch film · 2D motion explainer · AI cinematic film · 3 films", f:"motion", o:"h", cv:"g-motion", v:["research-center-film","zain-5g","ai-cinematic"], pv:"zain-5g" }
 ];
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;

@@ -242,13 +242,13 @@ footer .soc{display:flex;gap:10px;align-items:center}
 /* same order as Behance */
 // full videos live in the artifact asset store (1 GB); ids in أدوات/video-assets.json
 const vsrc = id => `../assets/video/${id}.mp4`;
-const wide = new Set(["cinderella-film"]);
+const wide = new Set(["cinderella-film","provision-promo-1","newborn"]);
 const projects = [
-  { t:"Real Estate Reels", c:"Real Estate Reels", d:"Property tours · pitches · launches · Dubai & Egypt · 5 reels", f:"realestate", o:"v", cv:"g-realestate", vp:"vcovers", v:["dubai-creek-harbour","golden-square","royal-city","emova-1","emova-6"] },
-  { t:"Dental & Clinic Reels", c:"Clinic Reels", d:"Treatments · smile makeovers · skin care · Saudi Arabia · 6 reels", f:"medical", o:"v", cv:"g-clinic", v:["cureline-smile","cureline-reel-2","skin-focus-1","skin-focus-2","skin-beauty","surgery-story"] },
-  { t:"Food & Beverage Reels", c:"Food & Beverage", d:"Menus · delivery · customer stories · Egypt · 5 reels", f:"food", o:"v", cv:"g-food", vp:"vcovers", v:["husseini-1","husseini-2","husseini-3","husseini-4","husseini-5"] },
+  { t:"Real Estate Reels", c:"Real Estate Reels", d:"Property tours · pitches · launches · Dubai & Egypt · 2 reels", f:"realestate", o:"v", cv:"g-realestate", vp:"vcovers", v:["dubai-creek-harbour","golden-square"] },
+  { t:"Dental & Clinic Reels", c:"Clinic Reels", d:"Treatments · smile makeovers · skin care · Saudi Arabia · 4 reels", f:"medical", o:"v", cv:"g-clinic", v:["cureline-smile","cureline-reel-2","skin-beauty","surgery-story"] },
+  { t:"Food & Beverage Reels", c:"Food & Beverage", d:"Menus · delivery · Egypt · 2 reels", f:"food", o:"v", cv:"g-food", vp:"vcovers", v:["husseini-1","husseini-4"] },
   { t:"Automotive Reels", c:"Automotive Reels", d:"Showrooms · paint protection · Kuwait & Egypt · 5 reels", f:"auto", o:"v", cv:"g-auto", vp:"vcovers", v:["marn-showroom","car-ppf","cars-montage-1","cars-montage-2","cars-montage-3"] },
-  { t:"Brand & Creator Videos", c:"Brand & Creator", d:"Promos · explainers · street stories · personal brand · 14 videos", f:"brand", o:"v", cv:"g-corporate", vp:"vcovers", v:["cinderella-film","right-editor","editor-skills","ai-edit","shot-makers","street-insight","invest-explainer","provision-promo-1","provision-promo-2","provision-promo-3","provision-onset-1","provision-onset-2","newborn","edited-by-me"], pv:"right-editor" },
+  { t:"Brand & Creator Videos", c:"Brand & Creator", d:"Promos · events · personal brand · 7 videos", f:"brand", o:"v", cv:"g-corporate", vp:"vcovers", v:["cinderella-film","right-editor","editor-skills","ai-edit","provision-promo-1","provision-onset-1","newborn"], pv:"right-editor" },
   { t:"Motion & AI Films", c:"Motion & AI Films", d:"Launch film · 2D motion explainer · AI cinematic film · 3 films", f:"motion", o:"h", cv:"g-motion", v:["research-center-film","zain-5g","ai-cinematic"], pv:"zain-5g" }
 ];
 const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
